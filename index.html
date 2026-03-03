@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Bus Stop Redesign</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* Navigation */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.8);
+    padding:15px 0;
+    text-align:center;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    margin:0 20px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00ffcc;
+}
+
+/* Section Style */
+section{
+    height:100vh;
+    padding:100px 40px 40px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+h1{
+    font-size:36px;
+    margin-bottom:20px;
+    color:#00ffcc;
+}
+
+p{
+    max-width:800px;
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+/* Cards */
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+    width:250px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:rgba(0,255,204,0.2);
+}
+
+/* Simulation Panel */
+.simulation{
+    background:#111;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+    margin-top:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+#arrival{
+    font-size:22px;
+    margin:15px 0;
+}
+
+.led{
+    height:12px;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+button{
+    background:#fbc531;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#stakeholders">Stakeholders</a>
+    <a href="#solution">Solution</a>
+    <a href="#testing">Testing</a>
+</nav>
+
+<!-- PAGE 1 -->
+<section id="home">
+    <h1>Smart Bus Stop Redesign</h1>
+    <p>
+        In a smart city, GPS-enabled buses provide real-time tracking via mobile apps. 
+        However, daily wage workers, elderly citizens, and visually impaired individuals 
+        often lack smartphone access and are left waiting without information.
+    </p>
+    <p>
+        This project proposes a low-cost, inclusive, and weather-resistant 
+        bus stop interaction system that does not depend on smartphones.
+    </p>
+</section>
+
+<!-- PAGE 2 -->
+<section id="stakeholders">
+    <h1>Stakeholder Analysis</h1>
+    <div class="card-container">
+        <div class="card">
+            <h3>👵 Elderly</h3>
+            <p>Need large readable text and audio announcements.</p>
+        </div>
+        <div class="card">
+            <h3>👷 Workers</h3>
+            <p>Need quick visible timing without internet access.</p>
+        </div>
+        <div class="card">
+            <h3>👨‍🦯 Visually Impaired</h3>
+            <p>Need tactile button and voice assistance.</p>
+        </div>
+        <div class="card">
+            <h3>🚌 Drivers</h3>
+            <p>Need organized boarding and reduced confusion.</p>
+        </div>
+        <div class="card">
+            <h3>🏢 City Corporation</h3>
+            <p>Needs low-cost, solar-powered, durable solution.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="solution">
+    <h1>Proposed Tangible & Ambient Solution</h1>
+    <p>
+        The Smart Bus Stop Board includes:
+        LED arrival indicator, solar power, waterproof casing, 
+        and a physical audio button for accessibility.
+    </p>
+
+    <div class="simulation">
+        <h3>🚌 Route 27A</h3>
+        <div id="arrival">Arriving in 12 minutes</div>
+        <div class="led" id="ledBar"></div>
+        <button onclick="speak()">🔊 Press for Audio</button>
+    </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="testing">
+    <h1>Usability Testing Plan</h1>
+    <div class="card-container">
+        <div class="card">
+            <h3>Participants</h3>
+            <p>5 Elderly, 5 Workers, 2 Visually Impaired, 2 Drivers</p>
+        </div>
+        <div class="card">
+            <h3>Test Tasks</h3>
+            <p>Check visibility from 3 meters, use audio button, test in sunlight.</p>
+        </div>
+        <div class="card">
+            <h3>Metrics</h3>
+            <p>Task time, error rate, comfort rating, clarity score.</p>
+        </div>
+        <div class="card">
+            <h3>Environment</h3>
+            <p>Outdoor testing under rain, heat, and traffic noise.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+let minutes = 12;
+const arrival = document.getElementById("arrival");
+const ledBar = document.getElementById("ledBar");
+
+function update(){
+    arrival.innerText = "Arriving in " + minutes + " minutes";
+
+    if(minutes > 10){
+        ledBar.style.background = "red";
+    }
+    else if(minutes > 5){
+        ledBar.style.background = "yellow";
+    }
+    else{
+        ledBar.style.background = "limegreen";
+    }
+}
+
+function countdown(){
+    if(minutes > 0){
+        minutes--;
+    } else {
+        minutes = 12;
+    }
+    update();
+}
+
+function speak(){
+    const speech = new SpeechSynthesisUtterance(
+        "Bus number 27A arriving in " + minutes + " minutes."
+    );
+    window.speechSynthesis.speak(speech);
+}
+
+update();
+setInterval(countdown,5000);
+</script>
+
+</body>
+</html>
